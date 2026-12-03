@@ -1,674 +1,1165 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Manan Fajlani - Portfolio</title>
+    <title>Manan Fajlani - Portfolio</title>
+    <meta name="description" content="Manan Fajlani: Unity & C# game developer from Jamnagar, India. Mobile puzzle games shipped on Google Play, including Arrowkin and Wood ScrewFix at Smart WebTech.">
+    <meta property="og:title" content="Manan Fajlani · Unity Game Developer">
+    <meta property="og:description" content="Mobile games built in Unity & C#, live on Google Play.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#08070f">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b6cff'/%3E%3Cstop offset='1' stop-color='%23ff7ac6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='white'%3EMF%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>document.documentElement.className = 'js';</script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg: #08070f;
+            --bg-2: #0f0d1c;
+            --surface: rgba(255, 255, 255, 0.035);
+            --surface-2: rgba(255, 255, 255, 0.07);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-2: rgba(255, 255, 255, 0.15);
+            --text: #eeedf7;
+            --muted: #a3a0bd;
+            --dim: #75728f;
+            --violet: #8b6cff;
+            --pink: #ff7ac6;
+            --gold: #ffc35a;
+            --mint: #45e3a4;
+            --grad: linear-gradient(110deg, #8b6cff 0%, #ff7ac6 55%, #ffc35a 100%);
+            --radius: 22px;
+            --maxw: 1180px;
+            --font-head: 'Space Grotesk', system-ui, sans-serif;
+            --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         }
 
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 84px; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            color: #333;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-            margin-top: 60px; /* Add top margin to prevent overlap with fixed top strip */
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 60px;
-            padding: 40px 0;
-        }
-
-        .profile-section {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 40px;
-            margin-bottom: 40px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .profile-img {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            margin: 0 auto 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 48px;
-            font-weight: bold;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        h1 {
-            font-size: 3rem;
-            margin-bottom: 10px;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .subtitle {
-            font-size: 1.2rem;
-            color: #666;
-            margin-bottom: 30px;
-        }
-
-        .description {
-            font-size: 1.1rem;
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
             line-height: 1.6;
-            color: #555;
-            max-width: 800px;
-            margin: 0 auto;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        img, video { display: block; max-width: 100%; }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; }
+        ::selection { background: rgba(139, 108, 255, 0.45); }
+        :focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 6px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+        .icon {
+            width: 20px; height: 20px; flex-shrink: 0;
+            stroke: currentColor; fill: none; stroke-width: 2;
+            stroke-linecap: round; stroke-linejoin: round;
         }
 
-        .projects-section {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+        /* ---------- Background ---------- */
+        .backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+        .backdrop::before {
+            content: ""; position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 56px 56px;
+            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 25%, transparent 80%);
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 25%, transparent 80%);
         }
+        .glow { position: absolute; border-radius: 50%; filter: blur(100px); animation: drift 20s ease-in-out infinite alternate; }
+        .glow-1 { width: 520px; height: 520px; background: #5b3df5; top: -180px; left: -140px; opacity: 0.45; }
+        .glow-2 { width: 440px; height: 440px; background: #ff5fa8; top: 35%; right: -200px; opacity: 0.22; animation-delay: -7s; }
+        .glow-3 { width: 400px; height: 400px; background: #ffb02e; bottom: -200px; left: 25%; opacity: 0.12; animation-delay: -14s; }
+        @keyframes drift { to { transform: translate(60px, 40px) scale(1.1); } }
 
+        /* ---------- Layout ---------- */
+        .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+        section { padding: 110px 0; position: relative; }
+
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 12px;
+            font-family: var(--font-head); font-size: 0.78rem; font-weight: 600;
+            letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+            margin-bottom: 16px;
+        }
+        .eyebrow::before { content: ""; width: 28px; height: 2px; border-radius: 2px; background: var(--grad); }
         .section-title {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 50px;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            font-family: var(--font-head); font-weight: 700;
+            font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.08; letter-spacing: -0.025em;
+            margin-bottom: 16px;
+        }
+        .section-sub { color: var(--muted); max-width: 620px; font-size: 1.06rem; }
+        .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+        /* ---------- Reveal on scroll ---------- */
+        .js .reveal { opacity: 0; }
+        .js .reveal.in { opacity: 1; animation: rise 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) backwards; }
+        @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+        /* ---------- Buttons ---------- */
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 14px 24px; border-radius: 999px; border: 1px solid transparent;
+            font-weight: 600; font-size: 0.98rem; cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
+        }
+        .btn .icon { width: 18px; height: 18px; }
+        .btn-primary { background: #fff; color: #0b0a14; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -8px rgba(139, 108, 255, 0.7); }
+        .btn-ghost { background: rgba(255, 255, 255, 0.03); border-color: var(--border-2); color: var(--text); }
+        .btn-ghost:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.3); }
+
+        /* ---------- Nav ---------- */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            border-bottom: 1px solid transparent;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .nav.scrolled, .nav.open {
+            background: rgba(8, 7, 15, 0.78);
+            -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+            border-bottom-color: var(--border);
+        }
+        .nav-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+        .logo { display: flex; align-items: center; gap: 12px; font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; }
+        .logo-mark {
+            width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+            background: var(--grad); color: #fff; font-size: 0.88rem; letter-spacing: 0.02em;
+            box-shadow: 0 6px 20px -4px rgba(139, 108, 255, 0.6);
+        }
+        .nav-links { display: flex; gap: 4px; list-style: none; }
+        .nav-links a {
+            display: block; padding: 8px 15px; border-radius: 999px;
+            color: var(--muted); font-size: 0.93rem; font-weight: 500;
+            transition: color 0.2s, background 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-links a.active { color: var(--text); background: var(--surface-2); }
+        .nav-right { display: flex; align-items: center; gap: 10px; }
+        .nav-cta { padding: 10px 18px; font-size: 0.9rem; }
+        .nav-toggle {
+            display: none; width: 44px; height: 44px; border-radius: 12px; cursor: pointer;
+            background: var(--surface-2); border: 1px solid var(--border);
+            flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+        }
+        .nav-toggle span { width: 18px; height: 2px; border-radius: 2px; background: var(--text); transition: transform 0.3s, opacity 0.3s; }
+        .nav.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+        .nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* ---------- Hero ---------- */
+        .hero { min-height: 100vh; display: flex; align-items: center; padding: 130px 0 90px; }
+        .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+        .status {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 7px 15px 7px 12px; border-radius: 999px; margin-bottom: 28px;
+            border: 1px solid rgba(69, 227, 164, 0.3); background: rgba(69, 227, 164, 0.08);
+            color: #a6f5d3; font-size: 0.86rem; font-weight: 500;
+        }
+        .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); animation: ping 2s infinite; }
+        @keyframes ping {
+            0% { box-shadow: 0 0 0 0 rgba(69, 227, 164, 0.6); }
+            70%, 100% { box-shadow: 0 0 0 10px rgba(69, 227, 164, 0); }
+        }
+        .hello { font-family: var(--font-head); color: var(--muted); font-size: 1.3rem; margin-bottom: 4px; }
+        .hero h1 {
+            font-family: var(--font-head); font-weight: 700;
+            font-size: clamp(3rem, 7.6vw, 5.7rem); line-height: 0.98; letter-spacing: -0.04em;
+        }
+        .role {
+            font-family: var(--font-head); font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+            margin: 22px 0; min-height: 1.5em;
+        }
+        .typed { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 600; }
+        .caret { display: inline-block; width: 3px; height: 1.05em; margin-left: 4px; vertical-align: -0.14em; background: var(--pink); animation: blink 1s steps(1) infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .lead { color: var(--muted); font-size: 1.1rem; max-width: 540px; margin-bottom: 36px; }
+        .lead strong { color: var(--text); font-weight: 600; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 52px; }
+        .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; }
+        .stat { padding-right: 32px; }
+        .stat + .stat { padding-left: 32px; border-left: 1px solid var(--border); }
+        .stat strong { display: block; font-family: var(--font-head); font-size: 2.3rem; line-height: 1.05; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .stat span { display: block; color: var(--dim); font-size: 0.88rem; line-height: 1.4; margin-top: 4px; }
+
+        .hero-visual { position: relative; display: grid; place-items: center; min-height: 600px; }
+        .hero-visual::before {
+            content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%;
+            background: conic-gradient(from 180deg, #8b6cff, #ff7ac6, #ffc35a, #8b6cff);
+            filter: blur(80px); opacity: 0.4; animation: spin 16s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .orbit { position: absolute; width: 470px; height: 470px; border-radius: 50%; border: 1px dashed rgba(255, 255, 255, 0.1); }
+        .orbit-2 { width: 590px; height: 590px; border-style: solid; border-color: rgba(255, 255, 255, 0.04); }
+
+        .phone {
+            position: relative; z-index: 2; width: 264px; aspect-ratio: 9 / 18;
+            padding: 10px; border-radius: 44px;
+            background: linear-gradient(160deg, #2b2742, #131121);
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+                0 0 0 6px #0c0b16,
+                0 0 0 7px rgba(255, 255, 255, 0.08),
+                0 50px 90px -25px rgba(0, 0, 0, 0.9);
+        }
+        .phone::before {
+            content: ""; position: absolute; z-index: 3; top: 19px; left: 50%; transform: translateX(-50%);
+            width: 78px; height: 22px; border-radius: 12px; background: #07060d;
+        }
+        .screen { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: #000; }
+        .screen img {
+            position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top;
+            opacity: 0; transform: scale(1.05); transition: opacity 0.9s ease, transform 1.4s ease;
+        }
+        .screen img.active { opacity: 1; transform: scale(1); }
+        .hero .phone { animation: bob 7s ease-in-out infinite; }
+
+        .float-icon {
+            position: absolute; z-index: 3; width: 74px; height: 74px; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.14);
+            animation: bob 6s ease-in-out infinite;
+        }
+        .float-icon img { width: 100%; height: 100%; transition: transform 0.3s; }
+        .float-icon:hover img { transform: scale(1.12); }
+        .fi-1 { top: 9%; left: 3%; }
+        .fi-2 { top: 17%; right: 1%; width: 64px; height: 64px; border-radius: 17px; animation-delay: -1.5s; }
+        .fi-3 { bottom: 20%; left: -2%; width: 60px; height: 60px; border-radius: 16px; animation-delay: -3s; }
+        .fi-4 { bottom: 9%; right: 7%; animation-delay: -4.5s; }
+        @keyframes bob { 50% { transform: translateY(-14px); } }
+
+        .now-playing {
+            position: absolute; z-index: 4; bottom: 0; left: 50%; transform: translateX(-50%);
+            display: inline-flex; align-items: center; gap: 9px; white-space: nowrap;
+            padding: 9px 16px; border-radius: 999px; font-size: 0.85rem; color: var(--muted);
+            background: rgba(15, 13, 28, 0.85); border: 1px solid var(--border-2);
+            -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+        }
+        .now-playing b { color: var(--text); font-weight: 600; }
+        .np-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+
+        /* ---------- Cards (shared) ---------- */
+        .card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 28px; transition: transform 0.3s, border-color 0.3s, background 0.3s;
+        }
+        .card:hover { transform: translateY(-6px); border-color: rgba(139, 108, 255, 0.4); background: rgba(139, 108, 255, 0.06); }
+        .card-icon {
+            width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 20px;
+            background: rgba(139, 108, 255, 0.14); color: #bfb0ff;
+        }
+        .card-icon .icon { width: 22px; height: 22px; }
+        .c-pink .card-icon { background: rgba(255, 122, 198, 0.12); color: var(--pink); }
+        .c-gold .card-icon { background: rgba(255, 195, 90, 0.12); color: var(--gold); }
+        .c-mint .card-icon { background: rgba(69, 227, 164, 0.12); color: var(--mint); }
+        .card h3 { font-family: var(--font-head); font-size: 1.16rem; margin-bottom: 8px; }
+        .card p { color: var(--muted); font-size: 0.95rem; }
+
+        /* ---------- About ---------- */
+        .about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: start; }
+        .about-text p { color: var(--muted); font-size: 1.07rem; margin-bottom: 16px; }
+        .about-text p strong { color: var(--text); font-weight: 600; }
+        .facts { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 26px; }
+        .fact { display: flex; justify-content: space-between; gap: 18px; padding: 17px 0; border-bottom: 1px solid var(--border); }
+        .fact:last-child { border-bottom: 0; }
+        .fact span { color: var(--dim); font-size: 0.9rem; white-space: nowrap; }
+        .fact strong { font-weight: 500; text-align: right; font-size: 0.96rem; }
+        .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 60px; }
+
+        /* ---------- Skills ---------- */
+        .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 52px; }
+        .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 34px; }
+        .panel-title { display: flex; align-items: center; gap: 12px; font-family: var(--font-head); font-size: 1.15rem; margin-bottom: 28px; }
+        .panel-title .icon { color: var(--violet); }
+        .bar { margin-bottom: 22px; }
+        .bar:last-child { margin-bottom: 0; }
+        .bar-top { display: flex; justify-content: space-between; margin-bottom: 9px; font-size: 0.96rem; font-weight: 500; }
+        .bar-top em { font-style: normal; color: var(--dim); font-variant-numeric: tabular-nums; font-size: 0.88rem; }
+        .bar-track { position: relative; height: 10px; border-radius: 3px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+        .bar-track::after {
+            content: ""; position: absolute; inset: 0;
+            background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 3px), #0d0b18 calc(10% - 3px) 10%);
+        }
+        .bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #8b6cff, #ff7ac6, #ffc35a); transition: width 1.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .no-js .bar-fill { width: var(--lv); }
+        .chip-group + .chip-group { margin-top: 26px; }
+        .chip-group h4 { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; }
+        .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+        .chip {
+            padding: 8px 15px; border-radius: 999px; font-size: 0.9rem;
+            border: 1px solid var(--border-2); background: rgba(255, 255, 255, 0.03);
+            transition: border-color 0.2s, background 0.2s, transform 0.2s;
+        }
+        .chip:hover { border-color: var(--violet); background: rgba(139, 108, 255, 0.14); transform: translateY(-2px); }
+
+        /* ---------- Experience ---------- */
+        .timeline { list-style: none; position: relative; margin-top: 56px; max-width: 920px; }
+        .timeline::before {
+            content: ""; position: absolute; left: 11px; top: 10px; bottom: 10px; width: 2px;
+            background: linear-gradient(var(--violet), var(--pink) 55%, rgba(255, 122, 198, 0));
+        }
+        .tl-item { position: relative; padding-left: 54px; margin-bottom: 26px; }
+        .tl-item:last-child { margin-bottom: 0; }
+        .tl-dot {
+            position: absolute; left: 3px; top: 30px; width: 18px; height: 18px; border-radius: 50%;
+            background: var(--bg); border: 3px solid var(--violet); box-shadow: 0 0 0 5px rgba(139, 108, 255, 0.15);
+        }
+        .tl-item.latest .tl-dot { border-color: var(--mint); box-shadow: 0 0 0 5px rgba(69, 227, 164, 0.15), 0 0 18px rgba(69, 227, 164, 0.6); }
+        .tl-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 28px 30px; transition: border-color 0.3s, transform 0.3s, background 0.3s;
+        }
+        .tl-card:hover { border-color: var(--border-2); transform: translateX(4px); }
+        .tl-item.latest .tl-card {
+            background:
+                linear-gradient(var(--bg-2), var(--bg-2)) padding-box,
+                linear-gradient(120deg, rgba(139, 108, 255, 0.7), rgba(255, 122, 198, 0.35), rgba(255, 255, 255, 0.08)) border-box;
+            border-color: transparent;
+        }
+        .tl-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 16px; flex-wrap: wrap; margin-bottom: 16px; }
+        .tl-head h3 { font-family: var(--font-head); font-size: 1.32rem; line-height: 1.25; }
+        .tl-company { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 4px; color: var(--muted); font-weight: 500; }
+        .tl-date {
+            font-size: 0.84rem; font-weight: 500; white-space: nowrap; color: var(--gold);
+            padding: 5px 13px; border-radius: 999px; background: rgba(255, 195, 90, 0.08); border: 1px solid rgba(255, 195, 90, 0.22);
+        }
+        .pill { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
+        .pill-new { color: var(--mint); background: rgba(69, 227, 164, 0.12); border: 1px solid rgba(69, 227, 164, 0.3); }
+        .tl-card > p { color: var(--muted); margin-bottom: 14px; }
+        .tl-card ul { list-style: none; display: grid; gap: 9px; margin-bottom: 20px; }
+        .tl-card li { position: relative; padding-left: 22px; color: var(--muted); }
+        .tl-card li::before {
+            content: ""; position: absolute; left: 3px; top: 0.6em; width: 7px; height: 7px;
+            border-radius: 2px; background: var(--violet); transform: rotate(45deg);
+        }
+        .tl-card li strong { color: var(--text); font-weight: 600; }
+        .shipped { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+        .shipped-game {
+            display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 16px;
+            background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+            transition: border-color 0.2s, background 0.2s, transform 0.2s;
+        }
+        .shipped-game:hover { border-color: var(--violet); background: rgba(139, 108, 255, 0.1); transform: translateY(-2px); }
+        .shipped-game img { width: 52px; height: 52px; border-radius: 13px; }
+        .shipped-game strong { display: block; font-size: 0.98rem; line-height: 1.3; }
+        .shipped-game small { color: var(--dim); font-size: 0.82rem; }
+        .shipped-game small b { color: var(--gold); font-weight: 600; }
+        .shipped-game .icon { margin-left: auto; width: 16px; height: 16px; color: var(--dim); }
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag {
+            font-size: 0.8rem; padding: 4px 11px; border-radius: 8px;
+            color: #c9beff; background: rgba(139, 108, 255, 0.1); border: 1px solid rgba(139, 108, 255, 0.2);
         }
 
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 450px));
-            justify-content: center;
-            gap: 30px;
-            margin-top: 30px;
+        /* ---------- Projects ---------- */
+        .projects-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap; }
+        .filters { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+        .filter {
+            padding: 9px 17px; border: 0; border-radius: 999px; cursor: pointer;
+            background: transparent; color: var(--muted); font-size: 0.9rem; font-weight: 500;
+            transition: background 0.2s, color 0.2s;
         }
-
-        .demo-video {
-            display: block;
-            width: 100%;
-            max-width: 800px;
-            margin: 30px auto 0;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        .filter:hover { color: var(--text); }
+        .filter.active { background: #fff; color: #0b0a14; }
+        .games { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 44px; }
+        .game {
+            --tint: #8b6cff;
+            display: flex; flex-direction: column; overflow: hidden;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 26px;
+            transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
         }
-
-        .project-card {
-            background: linear-gradient(135deg, #fff 0%, #f8f9ff 100%);
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-            border: 1px solid rgba(102, 126, 234, 0.1);
-            position: relative;
-            overflow: hidden;
+        .game:hover {
+            transform: translateY(-8px);
+            border-color: color-mix(in srgb, var(--tint) 55%, transparent);
+            box-shadow: 0 34px 70px -34px color-mix(in srgb, var(--tint) 80%, transparent);
         }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(45deg, #667eea, #764ba2);
+        .game.is-hidden { display: none; }
+        .js .game.reveal.pop { animation: pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+        @keyframes pop { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: none; } }
+        .stage {
+            position: relative; height: 300px; overflow: hidden;
+            display: flex; justify-content: center; align-items: flex-end;
+            background:
+                radial-gradient(120% 90% at 50% 115%, color-mix(in srgb, var(--tint) 65%, transparent) 0%, transparent 62%),
+                linear-gradient(180deg, color-mix(in srgb, var(--tint) 16%, var(--bg-2)), var(--bg-2));
         }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        .shot {
+            width: 120px; height: auto; aspect-ratio: 9 / 17; object-fit: cover; object-position: top;
+            margin: 0 -16px; border-radius: 18px; border: 3px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 22px 44px -12px rgba(0, 0, 0, 0.75);
+            transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
-
-        .project-icon {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 20px;
-            color: white;
-            font-size: 24px;
-            font-weight: bold;
+        .shot:nth-child(1) { transform: translateY(54px) rotate(-9deg); }
+        .shot:nth-child(2) { width: 142px; z-index: 2; transform: translateY(24px); }
+        .shot:nth-child(3) { transform: translateY(54px) rotate(9deg); }
+        .game:hover .shot:nth-child(1) { transform: translate(-22px, 40px) rotate(-13deg); }
+        .game:hover .shot:nth-child(2) { transform: translateY(8px); }
+        .game:hover .shot:nth-child(3) { transform: translate(22px, 40px) rotate(13deg); }
+        .stage-badge {
+            position: absolute; z-index: 3; top: 16px; left: 16px;
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 6px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+            background: rgba(8, 7, 15, 0.62); border: 1px solid rgba(255, 255, 255, 0.14);
+            -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
         }
-
-        .project-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 15px;
-            color: #333;
+        .stage-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--tint); box-shadow: 0 0 8px var(--tint); }
+        .game-body { display: flex; flex-direction: column; gap: 15px; flex: 1; padding: 24px 26px 26px; }
+        .game-head { display: flex; align-items: center; gap: 15px; }
+        .game-head img { width: 60px; height: 60px; border-radius: 16px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
+        .game-head h3 { font-family: var(--font-head); font-size: 1.28rem; line-height: 1.2; }
+        .game-head p { color: var(--dim); font-size: 0.87rem; }
+        .game-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+        .stat-pill {
+            display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+            font-size: 0.84rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
         }
-
-        .project-platforms {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 15px;
+        .stat-pill .star { color: var(--gold); }
+        .game-desc { color: var(--muted); font-size: 0.96rem; }
+        .game-foot { margin-top: auto; padding-top: 4px; }
+        .play-btn {
+            display: inline-flex; align-items: center; gap: 11px;
+            padding: 9px 18px 9px 13px; border-radius: 13px;
+            background: #000; border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: border-color 0.2s, transform 0.2s;
         }
+        .play-btn:hover { border-color: #fff; transform: translateY(-2px); }
+        .play-btn svg { width: 24px; height: 24px; }
+        .play-btn small { display: block; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: #c7c7c7; line-height: 1.2; }
+        .play-btn strong { display: block; font-size: 1.02rem; font-weight: 600; line-height: 1.15; }
 
-        .platform-tag {
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            color: white;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
+        /* ---------- Contact ---------- */
+        .contact-card {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 56px;
+            padding: 56px; border-radius: 32px; border: 1px solid transparent;
+            background:
+                radial-gradient(80% 120% at 0% 0%, rgba(139, 108, 255, 0.14), transparent 60%) padding-box,
+                linear-gradient(var(--bg-2), var(--bg-2)) padding-box,
+                linear-gradient(130deg, rgba(139, 108, 255, 0.8), rgba(255, 122, 198, 0.4), rgba(255, 195, 90, 0.5)) border-box;
         }
-
-        .project-description {
-            color: #666;
-            line-height: 1.6;
-            margin-bottom: 20px;
+        .contact-list { display: grid; gap: 12px; margin-top: 32px; }
+        .contact-item {
+            display: flex; align-items: center; gap: 15px; padding: 13px 16px; border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+            transition: border-color 0.2s, background 0.2s, transform 0.2s;
         }
-
-        .project-client {
-            font-size: 0.9rem;
-            color: #888;
-            font-style: italic;
+        .contact-item:hover { border-color: var(--border-2); background: rgba(255, 255, 255, 0.07); transform: translateX(4px); }
+        .ci-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(139, 108, 255, 0.14); color: #c9beff; }
+        .contact-item small { display: block; color: var(--dim); font-size: 0.78rem; }
+        .contact-item span { font-weight: 500; word-break: break-word; }
+        .form-title { font-family: var(--font-head); font-size: 1.3rem; margin-bottom: 20px; }
+        .field { display: grid; gap: 8px; margin-bottom: 16px; }
+        .field label { font-size: 0.86rem; font-weight: 500; color: var(--muted); }
+        .field input, .field textarea {
+            width: 100%; padding: 14px 16px; border-radius: 14px; font: inherit; color: var(--text);
+            background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-2);
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
+        .field input::placeholder, .field textarea::placeholder { color: var(--dim); }
+        .field input:focus, .field textarea:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 4px rgba(139, 108, 255, 0.2); }
+        .field textarea { min-height: 140px; resize: vertical; }
+        .form-note { margin-top: 12px; font-size: 0.82rem; color: var(--dim); }
 
-        .play-store-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: linear-gradient(45deg, #01875f, #4caf50);
-            color: white;
-            padding: 12px 20px;
-            text-decoration: none;
-            border-radius: 25px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-            margin-top: 15px;
-            box-shadow: 0 5px 15px rgba(1, 135, 95, 0.3);
+        /* ---------- Footer ---------- */
+        .footer { border-top: 1px solid var(--border); padding: 34px 0; }
+        .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; color: var(--dim); font-size: 0.9rem; }
+        .socials { display: flex; gap: 10px; }
+        .social {
+            width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+            color: var(--muted); border: 1px solid var(--border);
+            transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s;
         }
+        .social:hover { color: #fff; border-color: var(--violet); background: rgba(139, 108, 255, 0.14); transform: translateY(-3px); }
+        .social .icon { width: 18px; height: 18px; }
 
-        .play-store-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(1, 135, 95, 0.4);
-            background: linear-gradient(45deg, #00695c, #388e3c);
+        /* ---------- Responsive ---------- */
+        @media (max-width: 1060px) {
+            .services { grid-template-columns: repeat(2, 1fr); }
         }
-
-        .play-store-btn:active {
-            transform: translateY(0);
-        }
-
-        .resume-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
-            color: white;
-            padding: 15px 30px;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            margin-top: 30px;
-            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3);
-        }
-
-        .resume-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(255, 107, 107, 0.4);
-            background: linear-gradient(45deg, #ff5252, #d32f2f);
-        }
-
-        .resume-btn:active {
-            transform: translateY(0);
-        }
-
-        .cta-section {
-            text-align: center;
-            margin-top: 60px;
-            padding: 40px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-        }
-
-        .cta-button {
-            display: inline-block;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            color: white;
-            padding: 15px 30px;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
-        }
-
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 15px;
-                margin-top: 90px; /* More margin for mobile where strip is taller */
+        @media (max-width: 900px) {
+            .nav-toggle { display: flex; }
+            .nav-links {
+                position: absolute; top: 76px; left: 16px; right: 16px;
+                flex-direction: column; gap: 2px; padding: 10px;
+                background: rgba(15, 13, 28, 0.97); border: 1px solid var(--border-2); border-radius: 18px;
+                box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+                opacity: 0; pointer-events: none; transform: translateY(-8px);
+                transition: opacity 0.25s, transform 0.25s;
             }
-
-            .profile-section, .projects-section {
-                padding: 25px;
-            }
-
-            h1 {
-                font-size: 2.2rem;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .project-card {
-                padding: 20px;
-            }
-
-            .contact-card {
-                position: static;
-                margin: 0 auto 24px auto;
-                left: unset;
-                top: unset;
-            }
-
-            .top-strip {
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                padding: 12px 6px;
-                font-size: 0.98rem;
-                text-align: center;
-            }
-
-            .top-strip-item {
-                justify-content: center;
-                width: 100%;
-            }
-
-            .top-social {
-                margin-left: 0;
-            }
+            .nav.open .nav-links { opacity: 1; pointer-events: auto; transform: none; }
+            .nav-links a { padding: 13px 16px; border-radius: 12px; font-size: 1rem; }
+            .hero { padding-top: 120px; }
+            .hero-grid, .about-grid, .skills-grid, .contact-card { grid-template-columns: 1fr; }
+            .hero-grid { gap: 30px; }
+            .hero-visual { min-height: 580px; }
+            .games { grid-template-columns: 1fr; max-width: 560px; }
+        }
+        @media (max-width: 560px) {
+            section { padding: 80px 0; }
+            .wrap { padding: 0 18px; }
+            .nav-cta span { display: none; }
+            .nav-cta { padding: 10px 12px; }
+            .logo-text { display: none; }
+            .stat { padding-right: 16px; }
+            .stat + .stat { padding-left: 16px; }
+            .stat strong { font-size: 1.75rem; }
+            .stat span { font-size: 0.8rem; }
+            .hero-visual { min-height: 520px; }
+            .phone { width: 232px; }
+            .orbit { width: 380px; height: 380px; }
+            .orbit-2 { display: none; }
+            .float-icon { width: 56px; height: 56px; border-radius: 15px; }
+            .fi-2, .fi-3 { width: 50px; height: 50px; border-radius: 13px; }
+            .fi-1 { left: 0; }
+            .fi-3 { left: 0; }
+            .fi-4 { right: 2%; }
+            .services { grid-template-columns: 1fr; }
+            .panel { padding: 26px 22px; }
+            .timeline::before { left: 8px; }
+            .tl-item { padding-left: 38px; }
+            .tl-dot { left: 0; }
+            .tl-card { padding: 22px 20px; }
+            .shipped { grid-template-columns: 1fr; }
+            .filters { flex-wrap: nowrap; gap: 2px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+            .filters::-webkit-scrollbar { display: none; }
+            .filter { padding: 8px 12px; font-size: 0.86rem; white-space: nowrap; }
+            .stage { height: 260px; }
+            .shot { width: 100px; }
+            .shot:nth-child(2) { width: 120px; }
+            .contact-card { padding: 28px 22px; gap: 40px; }
         }
 
-        .top-strip {
-            width: 100%;
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 1000;
-            background: linear-gradient(90deg, #232526 0%, #414345 100%);
-            color: #fff;
-            padding: 12px 0 8px 0;
-            font-size: 1rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.2em;
-            transition: flex-direction 0.3s, align-items 0.3s;
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .js .reveal { opacity: 1; }
         }
-@media (min-width: 900px) {
-    .top-strip {
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-        gap: 40px;
-        padding: 10px 0;
-    }
-    .top-strip-item, .top-strip-icons {
-        margin: 0 18px;
-    }
-}
-.top-strip-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #fff;
-    font-size: 1rem;
-    margin: 4px 0;
-    justify-content: center;
-}
-.top-strip-icons {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-    margin: 6px 0 2px 0;
-}
-.top-social {
-    display: flex;
-    align-items: center;
-    transition: filter 0.2s;
-}
-.top-social:hover {
-    filter: brightness(1.3);
-}
-.top-icon {
-    width: 28px;
-    height: 28px;
-    margin-right: 8px;
-    vertical-align: middle;
-    object-fit: contain;
-    filter: none;
-    background: none; /* Remove background for true transparency */
-    border-radius: 0;  /* Remove border radius for no background shape */
-}
-.top-strip-icons .top-icon {
-    margin-right: 0;
-}
-@media (max-width: 768px) {
-    .top-strip {
-        padding: 10px 0 6px 0;
-        font-size: 0.98rem;
-    }
-    .top-strip-icons {
-        gap: 16px;
-    }
-}
-
-        .floating-shapes {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        .shape {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .shape:nth-child(1) {
-            width: 80px;
-            height: 80px;
-            top: 20%;
-            left: 10%;
-            animation-delay: 0s;
-        }
-
-        .shape:nth-child(2) {
-            width: 120px;
-            height: 120px;
-            top: 60%;
-            right: 10%;
-            animation-delay: 2s;
-        }
-
-        .shape:nth-child(3) {
-            width: 60px;
-            height: 60px;
-            bottom: 20%;
-            left: 20%;
-            animation-delay: 4s;
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-20px);
-            }
-        }
-
-        /* Add Play Store style CSS */
-.playstore-style {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 24px;
-}
-.app-icon img {
-    width: 64px;
-    height: 64px;
-    border-radius: 16px;
-    object-fit: cover;
-    margin-bottom: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-}
-.app-info {
-    margin-bottom: 8px;
-}
-.app-title {
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin: 0;
-}
-.app-dev {
-    font-size: 0.95rem;
-    color: #888;
-    margin-bottom: 2px;
-}
-.app-rating {
-    font-size: 1rem;
-    color: #222;
-    margin-bottom: 8px;
-}
-.playstore-green {
-    background: linear-gradient(45deg, #34a853, #0f9d58);
-    color: #fff;
-    font-weight: 600;
-    border-radius: 20px;
-    padding: 10px 22px;
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
-    margin-top: 10px;
-    box-shadow: 0 4px 12px rgba(52,168,83,0.15);
-}
-.playstore-green:hover {
-    background: linear-gradient(45deg, #0f9d58, #34a853);
-}
-
-/* Update Play Store banner style CSS for left icon and no stretch */
-.app-banner {
-    position: relative;
-    width: 100%;
-    margin-bottom: 32px;
-}
-.app-banner img:first-child {
-    width: 100%;
-    height: 120px;
-    object-fit: cover;
-    object-position: top center;
-    border-radius: 16px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
-    display: block;
-}
-.app-icon-overlay {
-    position: absolute;
-    left: 18px;
-    bottom: -24px;
-    width: 64px;
-    height: 64px;
-    border-radius: 16px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
-    background: #fff;
-    border: 4px solid #fff;
-    object-fit: contain;
-}
-.app-banner img[src*="BlockGrinder"] {
-    object-position: center center !important;
-}
     </style>
 </head>
 <body>
-    <div class="top-strip">
-        <div class="top-strip-item">
-            <img src="https://png.pngtree.com/template/20190725/ourmid/pngtree-gmail-logo-png-image_282635.jpg" alt="Gmail" class="top-icon"> mananfajlani1234@gmail.com
-        </div>
-        <div class="top-strip-item">
-            <img src="https://cdn-icons-png.freepik.com/256/4620/4620717.png?semt=ais_hybrid" alt="Contact" class="top-icon"> +91 85114 04540
-        </div>
-        <div class="top-strip-icons">
-            <a href="https://www.instagram.com/manan_fajlani/" target="_blank" class="top-social"><img src="https://static.vecteezy.com/system/resources/previews/042/148/632/non_2x/instagram-logo-instagram-social-media-icon-free-png.png" alt="Instagram" class="top-icon"></a>
-            <a href="https://linkedin.com/in/" target="_blank" class="top-social"><img src="https://static.vecteezy.com/system/resources/previews/012/660/862/non_2x/linkedin-logo-on-transparent-isolated-background-free-vector.jpg" alt="LinkedIn" class="top-icon"></a>
-            <a href="https://wa.me/918511404540" target="_blank" class="top-social"><img src="https://png.pngtree.com/element_our/sm/20180626/sm_5b321c99945a2.jpg" alt="WhatsApp" class="top-icon"></a>
-            <a href="mailto:mananfajlani1234@gmail.com" target="_blank" class="top-social"><img src="https://png.pngtree.com/template/20190725/ourmid/pngtree-gmail-logo-png-image_282635.jpg" alt="Gmail" class="top-icon"></a>
-        </div>
+    <!-- Icon sprite -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+        <symbol id="i-gamepad" viewBox="0 0 24 24"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26A4 4 0 0 0 17.32 5z"/></symbol>
+        <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+        <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></symbol>
+        <symbol id="i-play-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+        <symbol id="i-gplay" viewBox="0 0 24 24"><path fill="#4285F4" d="M4 2.2 13 12l-9 9.8a1.3 1.3 0 0 1-.5-1V3.2c0-.4.2-.8.5-1z"/><path fill="#34A853" d="M4 2.2c.4-.3.9-.3 1.4 0l11.2 6.4L13 12z"/><path fill="#EA4335" d="M4 21.8 13 12l3.6 3.4-11.2 6.4c-.5.3-1 .3-1.4 0z"/><path fill="#FBBC04" d="M16.6 8.6l3.6 2.1c1 .6 1 2 0 2.6l-3.6 2.1L13 12z"/></symbol>
+    </svg>
+
+    <div class="backdrop" aria-hidden="true">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
     </div>
 
-    <div class="floating-shapes">
-        <div class="shape"></div>
-        <div class="shape"></div>
-        <div class="shape"></div>
-    </div>
-
-    <div class="container">
-        <header>
-            <div class="profile-section">
-                <div class="profile-img">MF</div>
-                <h1>Manan Fajlani</h1>
-                <p class="subtitle">Game Developer</p>
-                <p class="description">
-                    Blending creativity with code, I build games and digital experiences using Unity that entertain, challenge, and inspire. Skilled in both 2D and 3D development, I bring ideas to life with performance in mind and passion at the core.
-                </p>
-                
-                <a href="Manan_Fajlani_Resume.pdf" class="resume-btn" download>
-                    📄 Download Resume
+    <!-- ============ NAV ============ -->
+    <header class="nav">
+        <div class="wrap nav-inner">
+            <a href="#home" class="logo" aria-label="Manan Fajlani, home">
+                <span class="logo-mark">MF</span>
+                <span class="logo-text">Manan Fajlani</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="Manan_Fajlani_Resume.pdf" class="btn btn-ghost nav-cta" download aria-label="Download resume">
+                    <svg class="icon"><use href="#i-download"/></svg><span>Resume</span>
                 </a>
+                <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
-        </header>
+        </div>
+    </header>
 
-        <main>
-            <div class="projects-section">
-                <h2 class="section-title">My Projects</h2>
-
-                <div class="projects-grid">
-                    <div class="project-card playstore-style">
-                        <div class="app-banner">
-                            <img src="https://play-lh.googleusercontent.com/57iqvMEVAG1FAlGXTgTkiJrslk3FdF47tKtjc7LQHIEobZc-IJb5amfGjXO26f56PdJhiG9_xLTb95Qaw9YDRw=w416-h235-rw" alt="Cake Sort Banner" style="display: block; width: 416px; max-width: 100%; height: 235px; object-fit: cover; object-position: center center; border-radius: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.10); margin: 0 auto;">
-                            <img src="https://play-lh.googleusercontent.com/57iqvMEVAG1FAlGXTgTkiJrslk3FdF47tKtjc7LQHIEobZc-IJb5amfGjXO26f56PdJhiG9_xLTb95Qaw9YDRw=w240-h480-rw" alt="Cake Sort Icon" class="app-icon-overlay">
-                        </div>
-                        <div class="app-info">
-                            <h3 class="app-title">Cake Sort: 3D Match Puzzle</h3>
-                            <div class="app-dev">Client Project</div>
-                            <div class="app-rating">
-                                <span>4.3</span>
-                                <span style="color: #FFD600;">★</span>
-                            </div>
-                            <div class="project-platforms" style="margin-bottom:8px;">
-                                <span class="platform-tag">Android</span>
-                                <span class="platform-tag">Reskin</span>
-                            </div>
-                        </div>
-                        <p class="project-description">
-                            Sort, merge, and unlock tasty cakes in this relaxing 3D puzzle game. Reskinned and published for a client.
-                        </p>
-                        <a href="https://play.google.com/store/apps/details?id=com.ArcadeRoot.CakeSorter" target="_blank" class="play-store-btn playstore-green">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" style="height:24px;vertical-align:middle;margin-right:8px;">
-                            Get it on Google Play
-                        </a>
+    <main>
+        <!-- ============ HERO ============ -->
+        <section class="hero" id="home">
+            <div class="wrap hero-grid">
+                <div class="hero-copy">
+                    <div class="status reveal"><i></i> Open to new opportunities</div>
+                    <p class="hello reveal" style="--d:.05s">Hi there, I'm</p>
+                    <h1 class="reveal" style="--d:.1s">Manan <span class="grad-text">Fajlani</span></h1>
+                    <p class="role reveal" style="--d:.15s">
+                        <span class="sr-only">Unity Game Developer</span>
+                        <span aria-hidden="true">I'm a <span class="typed" data-roles='["Unity Game Developer","Mobile Puzzle Game Maker","C# Gameplay Programmer","2D &amp; 3D Game Developer"]'>Unity Game Developer</span><span class="caret"></span></span>
+                    </p>
+                    <p class="lead reveal" style="--d:.2s">
+                        I make mobile games that are easy to pick up and hard to put down. Working in <strong>Unity &amp; C#</strong>, I handle the whole journey: gameplay and physics, UI and polish, all the way to the Play Store launch.
+                    </p>
+                    <div class="hero-actions reveal" style="--d:.25s">
+                        <a href="#projects" class="btn btn-primary">See my games <svg class="icon"><use href="#i-arrow"/></svg></a>
+                        <a href="Manan_Fajlani_Resume.pdf" class="btn btn-ghost" download><svg class="icon"><use href="#i-download"/></svg> Download resume</a>
                     </div>
-
-                    <div class="project-card playstore-style">
-                        <div class="app-banner">
-                            <img src="https://play-lh.googleusercontent.com/1ruWgBgpKU1f5MYGsPtDNOoFaJLb8MwHwEUczthYo6em4_Q917r8sYBkDRMee7gYkWviRT8shYrTDJsiakly7lI=w416-h235-rw" alt="Get Out Arrow Puzzle Banner" style="display: block; width: 416px; max-width: 100%; height: 235px; object-fit: cover; object-position: center center; border-radius: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.10); margin: 0 auto;">
-                            <img src="https://play-lh.googleusercontent.com/1ruWgBgpKU1f5MYGsPtDNOoFaJLb8MwHwEUczthYo6em4_Q917r8sYBkDRMee7gYkWviRT8shYrTDJsiakly7lI=w240-h480-rw" alt="Get Out Arrow Puzzle Icon" class="app-icon-overlay">
-                        </div>
-                        <div class="app-info">
-                            <h3 class="app-title">Get Out: Arrow Puzzle</h3>
-                            <div class="app-dev">Self-Developed</div>
-                            <div class="project-platforms" style="margin-bottom:8px;">
-                                <span class="platform-tag">Android</span>
-                                <span class="platform-tag">Self-Developed</span>
-                            </div>
-                        </div>
-                        <p class="project-description">
-                            A fun and addictive casual puzzle game where you slide arrows to clear the path and escape the maze. Built from scratch and published independently, with AI assistance along the way.
-                        </p>
-                        <a href="https://play.google.com/store/apps/details?id=com.ArcadeRoot.GetOutArrowPuzzle" target="_blank" class="play-store-btn playstore-green">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" style="height:24px;vertical-align:middle;margin-right:8px;">
-                            Get it on Google Play
-                        </a>
+                    <div class="stats reveal" style="--d:.3s">
+                        <div class="stat"><strong data-count="4">4</strong><span>Games on Google Play</span></div>
+                        <div class="stat"><strong data-count="50" data-suffix="K+">50K+</strong><span>Player downloads</span></div>
+                        <div class="stat"><strong data-count="2" data-suffix="+">2+</strong><span>Years in Unity</span></div>
                     </div>
                 </div>
 
-                <video class="demo-video" controls playsinline preload="metadata">
-                    <source src="Portfolio_video.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
+                <div class="hero-visual reveal" style="--d:.2s" aria-label="Screenshots from my games">
+                    <div class="orbit orbit-2"></div>
+                    <div class="orbit"></div>
+                    <div class="phone">
+                        <div class="screen">
+                            <img class="active" src="assets/games/arrowkin-1.jpg" data-name="Arrowkin" alt="Arrowkin level complete screen" width="320" height="569">
+                            <img src="assets/games/woodscrew-1.jpg" data-name="Wood ScrewFix" alt="Wood ScrewFix tutorial level" width="320" height="569">
+                            <img src="assets/games/cakesort-2.jpg" data-name="Cake Sort 3D" alt="Cake Sort 3D gameplay" width="320" height="608">
+                            <img src="assets/games/getout-1.jpg" data-name="Get Out: Arrow Puzzle" alt="Get Out: Arrow Puzzle title screen" width="320" height="569">
+                        </div>
+                    </div>
+                    <a href="#game-arrowkin" class="float-icon fi-1" aria-label="Arrowkin"><img src="assets/games/arrowkin-icon.webp" alt="" width="74" height="74"></a>
+                    <a href="#game-woodscrew" class="float-icon fi-2" aria-label="Wood ScrewFix"><img src="assets/games/woodscrew-icon.webp" alt="" width="64" height="64"></a>
+                    <a href="#game-cakesort" class="float-icon fi-3" aria-label="Cake Sort 3D"><img src="assets/games/cakesort-icon.webp" alt="" width="60" height="60"></a>
+                    <a href="#game-getout" class="float-icon fi-4" aria-label="Get Out: Arrow Puzzle"><img src="assets/games/getout-icon.webp" alt="" width="74" height="74"></a>
+                    <div class="now-playing" aria-live="off"><span class="np-dot"></span> Now playing: <b>Arrowkin</b></div>
+                </div>
             </div>
-        </main>
-    </div>
+        </section>
 
-    <!-- Contact Card moved to bottom -->
-    
-    <style>
-    .contact-card {
-        /* This class is now unused, can be removed if desired */
-    }
-    </style>
+        <!-- ============ ABOUT ============ -->
+        <section id="about">
+            <div class="wrap">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <span class="eyebrow reveal">Level 01 · About</span>
+                        <h2 class="section-title reveal">Games that feel <span class="grad-text">good in your hands.</span></h2>
+                        <p class="reveal">I'm a self-taught game developer from Jamnagar, India. I got into Unity and C# because I love mobile and puzzle games, and I've spent the last few years building them end to end.</p>
+                        <p class="reveal">Most recently I spent four months at Smart WebTech, where I shipped two puzzle games to Google Play, <strong>Arrowkin</strong> and <strong>Wood ScrewFix</strong>. Before that I worked remotely as a game developer at Earn 11, and I started out as an intern on a small three-person team. Along the way I've kept building and publishing my own games too.</p>
+                        <p class="reveal">What I care about most: responsive controls, satisfying feedback, and smooth frame rates on the Android phones people actually own.</p>
+                    </div>
+                    <div class="facts reveal" style="--d:.1s">
+                        <div class="fact"><span>Based in</span><strong>Jamnagar, India</strong></div>
+                        <div class="fact"><span>Engine</span><strong>Unity · C#</strong></div>
+                        <div class="fact"><span>Focus</span><strong>Mobile games · 2D &amp; 3D</strong></div>
+                        <div class="fact"><span>Languages</span><strong>English, Hindi, Gujarati, Urdu</strong></div>
+                        <div class="fact"><span>Education</span><strong>Higher Secondary (CBSE), 2023–24</strong></div>
+                    </div>
+                </div>
+
+                <div class="services">
+                    <div class="card reveal">
+                        <div class="card-icon"><svg class="icon"><use href="#i-gamepad"/></svg></div>
+                        <h3>Gameplay programming</h3>
+                        <p>Movement, physics and core loops in C#: Rigidbody forces, torque, custom controls and level logic.</p>
+                    </div>
+                    <div class="card c-gold reveal" style="--d:.08s">
+                        <div class="card-icon"><svg class="icon"><use href="#i-zap"/></svg></div>
+                        <h3>Mobile performance</h3>
+                        <p>Object pooling, fewer physics calls and lean builds that stay smooth on everyday Android phones.</p>
+                    </div>
+                    <div class="card c-pink reveal" style="--d:.16s">
+                        <div class="card-icon"><svg class="icon"><use href="#i-sparkle"/></svg></div>
+                        <h3>Game feel &amp; polish</h3>
+                        <p>Particle systems, animation, music, SFX and UI feedback that make every tap satisfying.</p>
+                    </div>
+                    <div class="card c-mint reveal" style="--d:.24s">
+                        <div class="card-icon"><svg class="icon"><use href="#i-play-circle"/></svg></div>
+                        <h3>Ship &amp; monetize</h3>
+                        <p>AdMob, Google Play Services and Play Console releases, from first build to store listing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SKILLS ============ -->
+        <section id="skills">
+            <div class="wrap">
+                <span class="eyebrow reveal">Level 02 · Skills</span>
+                <h2 class="section-title reveal">My <span class="grad-text">toolkit</span></h2>
+                <p class="section-sub reveal">The engine, language and tools I use to take a game from first prototype to the Play Store.</p>
+
+                <div class="skills-grid">
+                    <div class="panel reveal">
+                        <h3 class="panel-title"><svg class="icon"><use href="#i-code"/></svg> Core skills</h3>
+                        <div class="bars">
+                            <div class="bar"><div class="bar-top"><span>Unity Engine</span><em>90%</em></div><div class="bar-track"><div class="bar-fill" style="--lv:90%" data-level="90"></div></div></div>
+                            <div class="bar"><div class="bar-top"><span>C# Programming</span><em>85%</em></div><div class="bar-track"><div class="bar-fill" style="--lv:85%" data-level="85"></div></div></div>
+                            <div class="bar"><div class="bar-top"><span>Gameplay &amp; Physics</span><em>85%</em></div><div class="bar-track"><div class="bar-fill" style="--lv:85%" data-level="85"></div></div></div>
+                            <div class="bar"><div class="bar-top"><span>Mobile Optimization</span><em>80%</em></div><div class="bar-track"><div class="bar-fill" style="--lv:80%" data-level="80"></div></div></div>
+                            <div class="bar"><div class="bar-top"><span>UI Systems</span><em>80%</em></div><div class="bar-track"><div class="bar-fill" style="--lv:80%" data-level="80"></div></div></div>
+                            <div class="bar"><div class="bar-top"><span>Particles &amp; Animation</span><em>75%</em></div><div class="bar-track"><div class="bar-fill" style="--lv:75%" data-level="75"></div></div></div>
+                            <div class="bar"><div class="bar-top"><span>Shaders &amp; Lighting</span><em>65%</em></div><div class="bar-track"><div class="bar-fill" style="--lv:65%" data-level="65"></div></div></div>
+                        </div>
+                    </div>
+
+                    <div class="panel reveal" style="--d:.1s">
+                        <h3 class="panel-title"><svg class="icon"><use href="#i-layers"/></svg> Tools &amp; tech</h3>
+                        <div class="chip-group">
+                            <h4>Engine &amp; code</h4>
+                            <div class="chips">
+                                <span class="chip">Unity 2D</span><span class="chip">Unity 3D</span><span class="chip">C#</span><span class="chip">Rigidbody Physics</span><span class="chip">Object Pooling</span><span class="chip">Git &amp; GitHub</span>
+                            </div>
+                        </div>
+                        <div class="chip-group">
+                            <h4>Mobile &amp; release</h4>
+                            <div class="chips">
+                                <span class="chip">Android Builds</span><span class="chip">Google Play Console</span><span class="chip">AdMob</span><span class="chip">Google Play Services</span><span class="chip">Touch Controls</span>
+                            </div>
+                        </div>
+                        <div class="chip-group">
+                            <h4>Art &amp; feel</h4>
+                            <div class="chips">
+                                <span class="chip">Particle System</span><span class="chip">Animation</span><span class="chip">Shaders &amp; Lighting</span><span class="chip">Photoshop</span><span class="chip">Music &amp; SFX</span>
+                            </div>
+                        </div>
+                        <div class="chip-group">
+                            <h4>How I work</h4>
+                            <div class="chips">
+                                <span class="chip">Problem-solving</span><span class="chip">Team collaboration</span><span class="chip">Time management</span><span class="chip">Fast learner</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ EXPERIENCE ============ -->
+        <section id="experience">
+            <div class="wrap">
+                <span class="eyebrow reveal">Level 03 · Experience</span>
+                <h2 class="section-title reveal">Where I've <span class="grad-text">leveled up</span></h2>
+                <p class="section-sub reveal">From an internship to shipping games at a studio. Every job added something to the toolkit.</p>
+
+                <ol class="timeline">
+                    <li class="tl-item latest reveal">
+                        <span class="tl-dot"></span>
+                        <div class="tl-card">
+                            <div class="tl-head">
+                                <div>
+                                    <h3>Unity Game Developer</h3>
+                                    <div class="tl-company">Smart WebTech <span class="pill pill-new">Latest</span></div>
+                                </div>
+                                <span class="tl-date">2026 · 4 months</span>
+                            </div>
+                            <p>Shipped two puzzle games to Google Play in four months, working in Unity and C# on gameplay, level progression, UI and Android release builds.</p>
+                            <div class="shipped">
+                                <a class="shipped-game" href="https://play.google.com/store/apps/details?id=com.swt.arrowGame" target="_blank" rel="noopener">
+                                    <img src="assets/games/arrowkin-icon.webp" alt="" width="52" height="52" loading="lazy">
+                                    <span><strong>Arrowkin</strong><small><b>★ 4.7</b> · 1K+ downloads</small></span>
+                                    <svg class="icon"><use href="#i-external"/></svg>
+                                </a>
+                                <a class="shipped-game" href="https://play.google.com/store/apps/details?id=com.SmartWebTech.WoodScrew" target="_blank" rel="noopener">
+                                    <img src="assets/games/woodscrew-icon.webp" alt="" width="52" height="52" loading="lazy">
+                                    <span><strong>Wood ScrewFix</strong><small><b>★ 4.2</b> · 500+ downloads</small></span>
+                                    <svg class="icon"><use href="#i-external"/></svg>
+                                </a>
+                            </div>
+                            <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Puzzle games</span><span class="tag">Android</span><span class="tag">Google Play</span></div>
+                        </div>
+                    </li>
+
+                    <li class="tl-item reveal">
+                        <span class="tl-dot"></span>
+                        <div class="tl-card">
+                            <div class="tl-head">
+                                <div>
+                                    <h3>Indie Game Developer</h3>
+                                    <div class="tl-company">Freelance &amp; self-published</div>
+                                </div>
+                                <span class="tl-date">Jan 2025 – Present</span>
+                            </div>
+                            <ul>
+                                <li>Built <strong>Get Out: Arrow Puzzle</strong> from scratch and published it on Google Play myself.</li>
+                                <li>Reskinned and published <strong>Cake Sort: 3D Match Puzzle</strong> for a client. It now has 50K+ downloads and a 4.8★ rating.</li>
+                                <li><strong>Boost Rocket</strong> (in development): button-based thrust and steering instead of swipes, Rigidbody boost physics, and object pooling to keep it smooth on Android.</li>
+                            </ul>
+                            <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Client work</span><span class="tag">Photoshop</span><span class="tag">Particle Systems</span></div>
+                        </div>
+                    </li>
+
+                    <li class="tl-item reveal">
+                        <span class="tl-dot"></span>
+                        <div class="tl-card">
+                            <div class="tl-head">
+                                <div>
+                                    <h3>Game Developer</h3>
+                                    <div class="tl-company">Earn 11 · Remote</div>
+                                </div>
+                                <span class="tl-date">Jun 2024 – Jan 2025</span>
+                            </div>
+                            <ul>
+                                <li>Implemented custom movement physics with Rigidbody forces and torque.</li>
+                                <li>Integrated AdMob ads and Google Play Services.</li>
+                                <li><strong>Gun Sprint</strong>: designed a recoil mechanic where firing pushes the player backward, with particle effects for bullet impacts and explosions.</li>
+                            </ul>
+                            <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">AdMob</span><span class="tag">Play Services</span></div>
+                        </div>
+                    </li>
+
+                    <li class="tl-item reveal">
+                        <span class="tl-dot"></span>
+                        <div class="tl-card">
+                            <div class="tl-head">
+                                <div>
+                                    <h3>Junior Game Developer</h3>
+                                    <div class="tl-company">Internship · Team of 3</div>
+                                </div>
+                                <span class="tl-date">Jan 2024 – Jun 2024</span>
+                            </div>
+                            <ul>
+                                <li>Built the player movement system with Rigidbody physics for a mobile game.</li>
+                                <li>Replaced gesture input with on-screen button controls for more responsive play.</li>
+                                <li>Wired up score tracking, pause and game-over menus.</li>
+                                <li>Joined brainstorms on difficulty scaling and dynamic obstacle generation, and learned object pooling and mobile optimization on a real project.</li>
+                            </ul>
+                            <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Teamwork</span><span class="tag">UI</span></div>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ PROJECTS ============ -->
+        <section id="projects">
+            <div class="wrap">
+                <div class="projects-head">
+                    <div>
+                        <span class="eyebrow reveal">Level 04 · Projects</span>
+                        <h2 class="section-title reveal">Games I've <span class="grad-text">shipped</span></h2>
+                        <p class="section-sub reveal">All live on Google Play. Pick one and play.</p>
+                    </div>
+                    <div class="filters reveal" role="group" aria-label="Filter games">
+                        <button class="filter active" data-filter="all" aria-pressed="true">All</button>
+                        <button class="filter" data-filter="studio" aria-pressed="false">Smart WebTech</button>
+                        <button class="filter" data-filter="client" aria-pressed="false">Client</button>
+                        <button class="filter" data-filter="personal" aria-pressed="false">Personal</button>
+                    </div>
+                </div>
+
+                <div class="games">
+                    <!-- Arrowkin -->
+                    <article class="game reveal" id="game-arrowkin" data-cat="studio" style="--tint:#8b6cff">
+                        <div class="stage">
+                            <span class="stage-badge"><i></i> Smart WebTech</span>
+                            <img class="shot" src="assets/games/arrowkin-2.jpg" alt="Arrowkin screenshot" width="320" height="569" loading="lazy">
+                            <img class="shot" src="assets/games/arrowkin-1.jpg" alt="Arrowkin level complete screen" width="320" height="569" loading="lazy">
+                            <img class="shot" src="assets/games/arrowkin-3.jpg" alt="Arrowkin screenshot" width="320" height="569" loading="lazy">
+                        </div>
+                        <div class="game-body">
+                            <div class="game-head">
+                                <img src="assets/games/arrowkin-icon.webp" alt="Arrowkin icon" width="60" height="60" loading="lazy">
+                                <div><h3>Arrowkin</h3><p>Arrow Puzzle Escape · 2026</p></div>
+                            </div>
+                            <div class="game-stats">
+                                <span class="stat-pill"><span class="star">★</span> 4.7</span>
+                                <span class="stat-pill">1K+ downloads</span>
+                            </div>
+                            <p class="game-desc">A calm but clever logic puzzle. Each arrow only slides the way it points, so you have to find the right order to tap them all off the board. Hundreds of handcrafted levels and no timers.</p>
+                            <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Logic puzzle</span><span class="tag">Android</span></div>
+                            <div class="game-foot">
+                                <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.swt.arrowGame" target="_blank" rel="noopener">
+                                    <svg aria-hidden="true"><use href="#i-gplay"/></svg>
+                                    <span><small>Get it on</small><strong>Google Play</strong></span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Wood ScrewFix -->
+                    <article class="game reveal" id="game-woodscrew" data-cat="studio" style="--tint:#ff7a2f; --d:.08s">
+                        <div class="stage">
+                            <span class="stage-badge"><i></i> Smart WebTech</span>
+                            <img class="shot" src="assets/games/woodscrew-2.jpg" alt="Wood ScrewFix screenshot" width="320" height="569" loading="lazy">
+                            <img class="shot" src="assets/games/woodscrew-1.jpg" alt="Wood ScrewFix tutorial level" width="320" height="569" loading="lazy">
+                            <img class="shot" src="assets/games/woodscrew-3.jpg" alt="Wood ScrewFix screenshot" width="320" height="569" loading="lazy">
+                        </div>
+                        <div class="game-body">
+                            <div class="game-head">
+                                <img src="assets/games/woodscrew-icon.webp" alt="Wood ScrewFix icon" width="60" height="60" loading="lazy">
+                                <div><h3>Wood ScrewFix</h3><p>Nuts and Bolts · 2026</p></div>
+                            </div>
+                            <div class="game-stats">
+                                <span class="stat-pill"><span class="star">★</span> 4.2</span>
+                                <span class="stat-pill">500+ downloads</span>
+                            </div>
+                            <p class="game-desc">A wooden nuts-and-bolts puzzle. Pull the screws in the right order to free every wooden piece, earn coins and move on to trickier boards.</p>
+                            <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Screw puzzle</span><span class="tag">Android</span></div>
+                            <div class="game-foot">
+                                <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.SmartWebTech.WoodScrew" target="_blank" rel="noopener">
+                                    <svg aria-hidden="true"><use href="#i-gplay"/></svg>
+                                    <span><small>Get it on</small><strong>Google Play</strong></span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Cake Sort -->
+                    <article class="game reveal" id="game-cakesort" data-cat="client" style="--tint:#ff5fb0">
+                        <div class="stage">
+                            <span class="stage-badge"><i></i> Client project</span>
+                            <img class="shot" src="assets/games/cakesort-1.jpg" alt="Cake Sort 3D screenshot" width="320" height="608" loading="lazy">
+                            <img class="shot" src="assets/games/cakesort-2.jpg" alt="Cake Sort 3D gameplay" width="320" height="608" loading="lazy">
+                            <img class="shot" src="assets/games/cakesort-3.jpg" alt="Cake Sort 3D screenshot" width="320" height="608" loading="lazy">
+                        </div>
+                        <div class="game-body">
+                            <div class="game-head">
+                                <img src="assets/games/cakesort-icon.webp" alt="Cake Sort icon" width="60" height="60" loading="lazy">
+                                <div><h3>Cake Sort 3D</h3><p>Match Puzzle · Reskin</p></div>
+                            </div>
+                            <div class="game-stats">
+                                <span class="stat-pill"><span class="star">★</span> 4.8</span>
+                                <span class="stat-pill">50K+ downloads</span>
+                            </div>
+                            <p class="game-desc">Sort, merge and unlock tasty cakes in a relaxing 3D puzzle. Reskinned and published for a client.</p>
+                            <div class="tags"><span class="tag">Unity 3D</span><span class="tag">Reskin</span><span class="tag">Merge puzzle</span><span class="tag">Android</span></div>
+                            <div class="game-foot">
+                                <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.ArcadeRoot.CakeSorter" target="_blank" rel="noopener">
+                                    <svg aria-hidden="true"><use href="#i-gplay"/></svg>
+                                    <span><small>Get it on</small><strong>Google Play</strong></span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Get Out -->
+                    <article class="game reveal" id="game-getout" data-cat="personal" style="--tint:#3d7bff; --d:.08s">
+                        <div class="stage">
+                            <span class="stage-badge"><i></i> Self-developed</span>
+                            <img class="shot" src="assets/games/getout-2.jpg" alt="Get Out: Arrow Puzzle screenshot" width="320" height="569" loading="lazy">
+                            <img class="shot" src="assets/games/getout-1.jpg" alt="Get Out: Arrow Puzzle title screen" width="320" height="569" loading="lazy">
+                            <img class="shot" src="assets/games/getout-3.jpg" alt="Get Out: Arrow Puzzle screenshot" width="320" height="594" loading="lazy">
+                        </div>
+                        <div class="game-body">
+                            <div class="game-head">
+                                <img src="assets/games/getout-icon.webp" alt="Get Out: Arrow Puzzle icon" width="60" height="60" loading="lazy">
+                                <div><h3>Get Out: Arrow Puzzle</h3><p>Solo project</p></div>
+                            </div>
+                            <div class="game-stats">
+                                <span class="stat-pill"><span class="star">★</span> 4.1</span>
+                                <span class="stat-pill">Built solo</span>
+                            </div>
+                            <p class="game-desc">Follow the arrows, pick the right direction and escape the maze. Built from scratch and published independently, with AI assistance along the way.</p>
+                            <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Casual puzzle</span><span class="tag">Android</span></div>
+                            <div class="game-foot">
+                                <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.ArcadeRoot.GetOutArrowPuzzle" target="_blank" rel="noopener">
+                                    <svg aria-hidden="true"><use href="#i-gplay"/></svg>
+                                    <span><small>Get it on</small><strong>Google Play</strong></span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section id="contact">
+            <div class="wrap">
+                <div class="contact-card reveal">
+                    <div>
+                        <span class="eyebrow">Level 05 · Contact</span>
+                        <h2 class="section-title">Let's build something <span class="grad-text">fun.</span></h2>
+                        <p class="section-sub">Hiring for a Unity role, or have a game idea that needs building? I'd love to hear about it.</p>
+                        <div class="contact-list">
+                            <a class="contact-item" href="mailto:mananfajlani1234@gmail.com">
+                                <span class="ci-icon"><svg class="icon"><use href="#i-mail"/></svg></span>
+                                <div><small>Email</small><span>mananfajlani1234@gmail.com</span></div>
+                            </a>
+                            <a class="contact-item" href="tel:+918511404540">
+                                <span class="ci-icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+                                <div><small>Phone</small><span>+91 85114 04540</span></div>
+                            </a>
+                            <a class="contact-item" href="https://wa.me/918511404540" target="_blank" rel="noopener">
+                                <span class="ci-icon"><svg class="icon"><use href="#i-chat"/></svg></span>
+                                <div><small>WhatsApp</small><span>Message me directly</span></div>
+                            </a>
+                            <a class="contact-item" href="https://www.linkedin.com/in/manan-fajlani-5ba32b27a/" target="_blank" rel="noopener">
+                                <span class="ci-icon"><svg class="icon"><use href="#i-linkedin"/></svg></span>
+                                <div><small>LinkedIn</small><span>Connect with me</span></div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <form id="contact-form" novalidate>
+                        <h3 class="form-title">Send a message</h3>
+                        <div class="field">
+                            <label for="cf-name">Your name</label>
+                            <input id="cf-name" name="name" type="text" placeholder="Jane from Studio X" autocomplete="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="cf-email">Your email</label>
+                            <input id="cf-email" name="email" type="email" placeholder="you@studio.com" autocomplete="email">
+                        </div>
+                        <div class="field">
+                            <label for="cf-msg">Message</label>
+                            <textarea id="cf-msg" name="message" placeholder="Tell me about the role or project…" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><svg class="icon"><use href="#i-send"/></svg> Send message</button>
+                        <p class="form-note">This opens your email app with the message ready to send.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <a href="#home" class="logo"><span class="logo-mark">MF</span><span>© <span id="year">2026</span> Manan Fajlani</span></a>
+            <div class="socials">
+                <a class="social" href="https://www.linkedin.com/in/manan-fajlani-5ba32b27a/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+                <a class="social" href="https://www.instagram.com/manan_fajlani/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a>
+                <a class="social" href="https://wa.me/918511404540" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon"><use href="#i-chat"/></svg></a>
+                <a class="social" href="mailto:mananfajlani1234@gmail.com" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
+                <a class="social" href="#home" aria-label="Back to top"><svg class="icon"><use href="#i-arrow-up"/></svg></a>
+            </div>
+        </div>
+    </footer>
+
     <script>
-        // Add smooth scrolling and animations
-        document.addEventListener('DOMContentLoaded', function() {
-            // Animate cards on scroll
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
+    (function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var $ = function (s, el) { return (el || document).querySelector(s); };
+        var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
-            const observer = new IntersectionObserver(function(entries) {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }
-                });
-            }, observerOptions);
+        // Nav: glass background on scroll + mobile menu
+        var nav = $('.nav');
+        var toggle = $('.nav-toggle');
+        function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 20); }
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        function setMenu(open) {
+            nav.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        }
+        toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+        $$('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-            // Initially hide cards
-            document.querySelectorAll('.project-card').forEach(card => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(30px)';
-                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-                observer.observe(card);
+        // Highlight the nav link for the section in view
+        var links = {};
+        $$('.nav-links a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+        var sectionObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === e.target.id); });
             });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        $$('main section[id]').forEach(function (s) { sectionObserver.observe(s); });
 
-            // Add hover effects for better interactivity
-            document.querySelectorAll('.project-card').forEach(card => {
-                card.addEventListener('mouseenter', function() {
-                    this.style.transform = 'translateY(-10px) scale(1.02)';
+        // Typing effect for the role line
+        var typed = $('.typed');
+        var roles = JSON.parse(typed.getAttribute('data-roles'));
+        if (!reduce) {
+            var r = 0, i = roles[0].length, deleting = true;
+            var tick = function () {
+                var word = roles[r];
+                typed.textContent = word.slice(0, i);
+                if (!deleting && i < word.length) { i++; setTimeout(tick, 70); }
+                else if (!deleting) { deleting = true; setTimeout(tick, 1700); }
+                else if (i > 0) { i--; setTimeout(tick, 35); }
+                else { deleting = false; r = (r + 1) % roles.length; setTimeout(tick, 300); }
+            };
+            setTimeout(tick, 2200);
+        }
+
+        // Hero phone: cycle through game screenshots
+        var slides = $$('.hero .screen img');
+        var nowPlaying = $('.now-playing b');
+        var current = 0;
+        setInterval(function () {
+            slides[current].classList.remove('active');
+            current = (current + 1) % slides.length;
+            slides[current].classList.add('active');
+            nowPlaying.textContent = slides[current].getAttribute('data-name');
+        }, 3000);
+
+        // Reveal elements as they scroll into view
+        var revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        $$('.reveal').forEach(function (el) { revealObserver.observe(el); });
+
+        // Fill skill bars when visible
+        var barObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                $$('.bar-fill', e.target).forEach(function (b, n) {
+                    setTimeout(function () { b.style.width = b.getAttribute('data-level') + '%'; }, n * 90);
                 });
-                
-                card.addEventListener('mouseleave', function() {
-                    this.style.transform = 'translateY(0) scale(1)';
+                barObserver.unobserve(e.target);
+            });
+        }, { threshold: 0.3 });
+        $$('.bars').forEach(function (el) { barObserver.observe(el); });
+
+        // Count-up numbers in the hero
+        var countObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                var el = e.target, end = +el.getAttribute('data-count'), suffix = el.getAttribute('data-suffix') || '';
+                countObserver.unobserve(el);
+                if (reduce) return;
+                var start = null, duration = 1400;
+                var step = function (t) {
+                    if (start === null) start = t;
+                    var p = Math.min((t - start) / duration, 1);
+                    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suffix;
+                    if (p < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            });
+        }, { threshold: 0.6 });
+        $$('[data-count]').forEach(function (el) { countObserver.observe(el); });
+
+        // Project filters
+        var filters = $$('.filter');
+        filters.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var f = btn.getAttribute('data-filter');
+                filters.forEach(function (b) {
+                    b.classList.toggle('active', b === btn);
+                    b.setAttribute('aria-pressed', String(b === btn));
+                });
+                $$('.game').forEach(function (card) {
+                    var show = f === 'all' || card.getAttribute('data-cat') === f;
+                    card.classList.toggle('is-hidden', !show);
+                    if (show) { card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop'); }
                 });
             });
         });
+
+        // Contact form: open the visitor's email app with the message filled in
+        $('#contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var form = e.target;
+            var name = form.name.value.trim();
+            var email = form.email.value.trim();
+            var message = form.message.value.trim();
+            if (!name || !message) {
+                (name ? form.message : form.name).focus();
+                return;
+            }
+            var subject = 'Portfolio enquiry from ' + name;
+            var body = message + '\n\n- ' + name + (email ? ' (' + email + ')' : '');
+            window.location.href = 'mailto:mananfajlani1234@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        });
+
+        $('#year').textContent = new Date().getFullYear();
+    })();
     </script>
 </body>
 </html>
